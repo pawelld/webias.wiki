@@ -1,6 +1,6 @@
 WeBIAS applications are described by XML definitions, which contain parameter form layout and details on calling the actual program.
 
-# XML definition
+## XML definition
 
 Sample app definition.
 
@@ -33,8 +33,12 @@ Sample app definition.
     </bias>
 
 A single XML file may contain several definitions. An application is described by the `<application>` tag which has to have the following elements and attributes:
-|| *Name* || *Description* ||
-|| _Attributes_ || ||
+
+| *Name* | *Description* |
+|--------|---------------|
+| _Attributes_ | |
+
+
 || `id` || Id used internally ||
 || `info` || Short description presented in the application list ||
 || `name` || Named presented to users ||
