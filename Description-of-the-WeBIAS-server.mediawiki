@@ -1,5 +1,3 @@
-#summary Description of the WeBIAS server
-
 WeBIAS is a web server for publishing services. A service is a standalone command line program, which has to be supplied with certain parameters, and its output should be returned. Computations may require significant resources and time, and may have to be scheduled for later execution. Users are informed when their requests are finished and can peruse results at their convenience.
 
 Services are defined in XML format which includes form definition and layout, a template for converting arguments to an OS command for running the actual program, description of its output, and other technical parameters such as access control lists. Optionally templates for presenting parameters and results can be supplied along with definitions of custom form elements and validator routines.
