@@ -95,9 +95,9 @@ Currently WeBIAS supports the following:
 #### PDB structure
 
 This field type may be used to input a molecular structure from file or a database code. In both cases the actual file is stored with the query. Apart from the regular attributes this field also accepts the `source` attribute which is a comma delimited list containing sources of structures. It may include:
- * `SCOP` -- a SCOP accession code will be accepted
- * `PDB` -- a PDB code will be accepted
- * `file` -- arbitrary files may be uploaded
+ * `SCOP` - a SCOP accession code will be accepted
+ * `PDB` - a PDB code will be accepted
+ * `file` - arbitrary files may be uploaded
 
 Form fields allowing upload and text input will be shown according to the `source` attribute.  
 
