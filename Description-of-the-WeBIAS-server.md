@@ -5,10 +5,10 @@ Services are defined in XML format which includes form definition and layout, a 
 All data (requests and results) are stored in a database backend.
 
 Users are allowed to register at the site to gain access to additional features, such as:
-  * access to all requests, their status and results (anonymous users have to use a link received during submission)
-  * tagging and starring requests
-  * running modified instances of once submitted requests
-  * access to applications restricted to certain users
+* access to all requests, their status and results (anonymous users have to use a link received during submission)
+* tagging and starring requests
+* running modified instances of once submitted requests
+* access to applications restricted to certain users
 
 Users may be also assigned a Poweruser role which enables them to perform administration tasks on particular applications and schedulers. These include:
   * access to all requests for an application or scheduler
@@ -34,10 +34,10 @@ Actual computations are performed by so-called request schedulers which grab new
 
 Any number of schedulers may be run concurrently on the same or different servers (access to database is mandatory). Each scheduler may be restricted to handle requests for a specific application or applications.
 
-[Architecture Architecture overview]
+[Architecture overview](Architecture)
 
-[Installation Installation and requirements]
+[Installation and requirements](Installation)
 
-[Deployment Deployment of applications]
+[Deployment of applications](Deployment)
 
-[http://bioinfo.imdik.pan.pl/WeBIASDemo Demo site]
+[Demo site](http://bioinfo.imdik.pan.pl/WeBIASDemo)
