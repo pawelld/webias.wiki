@@ -1,5 +1,3 @@
-#summary Architecture overview.
-
 WeBIAS comprises two basic components: a webserver frontend and computational backend. These components may be installed on separate servers and communicate through the SQL database.
 
 WeBIAS webserver is a standalone HTTP server using CherryPy engine. Each URL is mapped to a certain Python method. Nested paths are achieved by assigning objects to attributes named as consecutive path members. The last path element corresponds to a method in the innermost object.
