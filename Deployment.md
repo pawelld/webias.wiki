@@ -4,7 +4,8 @@ WeBIAS applications are described by XML definitions, which contain parameter fo
 
 Sample app definition.
 
-    <bias>
+````xml
+<bias>
     <application id="Test" name="Test" info="Hello World.">
         <description>
                 This is the simplest application.
@@ -30,7 +31,8 @@ Sample app definition.
             </select>
         </parameters>
     </application>
-    </bias>
+</bias>
+````
 
 A single XML file may contain several definitions. An application is described by the `<application>` tag which has to have the following elements and attributes:
 
@@ -148,42 +150,46 @@ Form elements may be also organized by dividing them into sections. Such divisio
 ## XML representation of queries and results
 Actual parameters are internally represented in XML format. Each single value or group parameter is encoded with a tag with a name given by parameter id. Group nesting is preserved. Additionally tags are given a `type` attribute with values: `value`, `file`, `group`. If a parameter belongs to a variable group it is also given an `index` attribute (NOTE: only parameters directly contained in a `<vargroup>` tag may have this attribute. This guarantees consistent behavior, when variable groups are nested.). Results of computations should be returned in the same format. Sample query in XML format:
 
-    <query>
-        <name type="value">John</name>;
-        <mood type="value">0</mood>;
-    </query>
-
+````xml
+<query>
+    <name type="value">John</name>;
+    <mood type="value">0</mood>;
+</query>
+````
 
 ## Templates for presenting parameters and results
 WeBIAS provides generic means for presenting parameters and results. They are designed to render all values encoded in XML format with rudimentary formatting reflecting nesting of group parameters. File values are rendered as links to actual files. Most likely these templates are sufficient only for simplest applications and prototyping. It is strongly encouraged to develop templates specifically tailored to actual applications. WeBIAS uses a Genshi templating engine. XML data is parsed using Gnosis XML Parser and made accessible through `query` and `result` objects. A sample template for rendering query parameters is presented below:
 
-    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
-        <div id="center">
-            <?python
-                dict=["Fine, thanks.", "Not bad.", "Don't even ask.", "Go away you insensitive clod."]
-            ?>
+````html
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
+    <div id="center">
+        <?python
+            dict=["Fine, thanks.", "Not bad.", "Don't even ask.", "Go away you insensitive clod."]
+        ?>
    
-            <p><em>Q:</em>What is your name?</p>
-            <p><em>A:</em>${query.tree.name.PCDATA}</p>
+        <p><em>Q:</em>What is your name?</p>
+        <p><em>A:</em>${query.tree.name.PCDATA}</p>
   
-            <p><em>Q:</em>How are you?</p>
-            <p><em>A:</em>${dict[int(query.tree.mood.PCDATA)]}</p>
-        </div>
-    </html>
+        <p><em>Q:</em>How are you?</p>
+        <p><em>A:</em>${dict[int(query.tree.mood.PCDATA)]}</p>
+    </div>
+</html>
+````
 
 ## Grouping applications
 
 Applications may be organized in a tree-like structures. It is achieved be defining application groups which have the following syntax:
 
-    <appgroup id="Examples" name="Examples" info="WeBIAS examples">
-        <description>
-	    WeBIAS examples.
-        </description>
-        <appgroupentry appid="Test"/>
-        <appgroupentry appid="groups"/>
-        <appgroupentry appid="vargroups"/>
-    </appgroup>
-
+````xml
+<appgroup id="Examples" name="Examples" info="WeBIAS examples">
+    <description>
+        WeBIAS examples.
+    </description>
+    <appgroupentry appid="Test"/>
+    <appgroupentry appid="groups"/>
+    <appgroupentry appid="vargroups"/>
+</appgroup>
+````
 
 The `appid` attribute in a `appgroupentry` tag may contain an ID of an application or a group. All elements which do not belong to any group will be rendered at a root level. Definitions of application groups may appear in application definition files or in a special file - `apps/server_map.xml`. Only groups containing at least one enabled (and available to the user) application will be rendered.
 
