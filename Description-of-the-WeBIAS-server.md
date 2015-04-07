@@ -29,7 +29,7 @@ Administrator and powerusers mar request reports pertaining to server and schedu
 
 Actual computations are performed by so-called request schedulers which grab newly submitted requests, oversee running of the actual application and store results in the database. Schedulers may interface job queueing systems or run tasks directly. Presently three interfaces are available:
   * batch – a scheduler which directly runs a predetermined number of tasks
-  * slurm – a scheduler which submits tasks to [http://slurm.schedmd.com SLURM workload manager] and monitors their progress
+  * slurm – a scheduler which submits tasks to [SLURM workload manager](http://slurm.schedmd.com) and monitors their progress
   * torque – a scheduler which submits tasks to a PBS queue and monitors their progress
 
 Any number of schedulers may be run concurrently on the same or different servers (access to database is mandatory). Each scheduler may be restricted to handle requests for a specific application or applications.
