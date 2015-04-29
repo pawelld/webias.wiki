@@ -19,7 +19,7 @@ python ./setup.py install
 
 Alternatively WeBIAS can be downloaded from the PyPI repository e.g. using `easy-install`:
 ```
-easy-install webs
+easy-install webias
 ```
 
 ### Create a MySQL database and a user with all necessary privileges
@@ -56,14 +56,14 @@ The `--withexamples` option installs sample application definitions.
 
 Adjust the configuratiom file (`conf/config.ini`). It is divided into several sections.
 
-### `[Database]` -- Database connection
+### `[Database]` - Database connection
 URL given in `db_url` has to conform to the SQLAlchemy syntax for URL of database resources (see [documentation](http://docs.sqlalchemy.org/en/rel_0_7/core/engines.html?highlight=url#database-urls)). WeBIAS has been developed and tested with MySQL, but any database supported by SQLAlchemy can, in principle, be used. For convenience `db_url` is by default set to a template populated by values given in:
 * `db_login` -- username of a database user
 * `db_password` -- password of a database user
 * `db_host` -- host running a database server
 * `db_name` -- name of a database
 
-### `[Mail]` -- E-mail address and account
+### `[Mail]` - E-mail address and account
 You have to provide name and e-mail address of the person responsible for the service (`MAIL_NAME` and `E_MAIL`). These will be shown in page footer. E-mail address will be obfuscated to avoid harvesting by bots.
 
 WeBIAS has to send e-mails to users. Therefore, you have to provide access to the SMTP server:
