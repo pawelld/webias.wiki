@@ -137,7 +137,27 @@ The locations of the following files and directories have to be provided:
 #### MIME types
 Whenever WeBIAS is serving a file (static content or result of computation) it may send a proper MIME type based on its extension. `mime_types` is a dictionary, which can be extended to contain user defined MIME types.
 
-#### Administrator password
+### [Scheduler] - Configuration of a computational backend
+
+There are three schedulers available. Batch scheduler (`batch`) executes jobs on the machine it is running on, while Torque (`torque`) and SLURM (`slurm`) schedulers submit jobs to respective job queuing systems. Any number of schedulers may be ran concurrently on any servers as long as they have access to the SQL database. Each scheduler may have a separate section in the `config.ini` file. They are distinguished by the scheduler ID in the section heading (e.g. `[Scheduler:sched_name]`). A section without an ID is used by default. The following settings are available:
+
+|*Variable name*|*Explanation*|
+|---|---|
+| `type` | Scheduler type (`batch`, `slurm` or `torque`) |
+| `sched_id` | Id of a scheduler (allowed only in the section for a default scheduler |
+| `cmd_file` | Name of the file containing a command line of the actual executable to be put in the working directory |
+| `err_file` | Name of the file to which standard error will be redirected |
+| `res_file` | Name of the file to which standard output will be redirected |
+| `work_dir` | A directory containing temporary job directories |
+| `slots` | Maximal number of jobs to be processed concurrently (0 denotes unlimited) |
+|`sleep_time` | Scheduler loop delay (in seconds) |
+| `apps` | A list containing IDs of applications for which requests will be handled. If left empty all applications will be served. |
+
+Filenames should probably be left with their default values unless they conflict with temporary files created by the application.
+
+Only one scheduler with a given ID may be run. If for some reason a scheduler would fail to release its lock, it can be done manually by running a scheduler with the `--removelock` option.
+
+### Administrator password
 Before running WeBIAS for the first time, you have to set up an administrator account. To set or change the administrator password run WeBIAS with `--changepw` option:
 ```
 $ webiasd --changepw server_dir
@@ -170,25 +190,8 @@ WeBIAS automatically detects application descriptions in the apps directory and 
  2. Go to Administration Panel>Applications.
  3.  Enable applications.
 
-### Schedulers (needs rewrite)
-
-There are two schedulers available. Batch scheduler (`batchsched.py`) executes jobs on the machine it is running on, while Torque scheduler (`torqsched.py`) submits jobs to the Torque/PBS system. Any number of schedulers may be ran concurrently on any servers as long as they have access to the SQL server. Each scheduler has to have a configuration file containing the following settings:
-
-|*Variable name*|*Explanation*|
-|---|---|
-| `APPS` | Python list containing IDs of applications for which requests will be handled. If left empty all applications will be served. |
-| `CMD_FILE` | Name of the file containing a command line of the actual executable to be put in the working directory |
-| `ERR_FILE` | Name of the file to which standard error will be redirected |
-| `RES_FILE` | Name of the file to which standard output will be redirected |
-| `SCHED_ID` | Unique ID |
-| `WRK_DIR` | A directory containing temporary job directories |
-| `SLOTS` | Maximal number of jobs to be processed concurrently (0 denotes unlimited) |
-
-Filenames should probably be left with their default values unless they conflict with temporary files created by the application.
-
-Only one scheduler with a given ID may be run. If for some reason a scheduler would fail to release its lock, it can be done manually by running a scheduler with the `removelock` command.
-
-You may also setup a cron job checking, if a scheduler is healthy, and restarting it if necessary. The `ensurerunning` command.  
 
 ## Source distribution
-Since WeBIAS is made available under the [GNU Affero General Public Licence](http://www.gnu.org/licenses/agpl-3.0.html) you are obliged to make the source code of your installation available for download. To make it easier in the most typical cases we have provided a script called `make_dist.sh` which packs all files checked out from the Subversion repository and puts a file `source.zip` in the `media` directory. The link to this file is placed in the page footer.
+Since WeBIAS is made available under the [GNU Affero General Public Licence](http://www.gnu.org/licenses/agpl-3.0.html) you are obliged to make the source code of your installation available for download. To make it easier in the most typical cases we have provided a script called `webias-createsource` which packs all files checked out from the Subversion repository and puts a file `source.zip` in the `media` subdirectory in a given server directory. It should be refreshed after every change to WeBIAS source code.
+
+The link to this file is placed in the page footer.
