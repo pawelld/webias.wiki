@@ -109,39 +109,35 @@ And make sure the header is unset for insecure HTTP connections:
     RequestHeader unset X-Forwarded-Ssl
 </IfModule>
 ```
-If you run WeBIAS behind a proxy you should set `PROXY` to `True` in `config.py`. You should also set `SERVER_PORT` and `SERVER_HOST` (`0.0.0.0` or `localhost` are fine for most installations). There is no need to configure SSL within WeBIAS.
+If you run WeBIAS behind a proxy you should set `proxy` to `True`. You should also set `server_host` and `server_port` (`0.0.0.0` or `localhost` are fine for most installations). There is no need to configure SSL within WeBIAS.
 
 ##### Standalone HTTP server
-Alternatively you may run WeBIAS as a standalone HTTP/HTTPS server, providing its own SSL layer. In such a case you have to set `SERVER_SSL_PORT` (most likely you will want to use default ports for HTTP and HTTPS: 80 and 443). You also have to provide SSL certificates as well. Variables `SSL_CERT`, `SSL_KEY` and `SSL_CERT_CHAIN` should be set to respective filenames. Finally, `PROXY` variable is set to `False`. Example:
+Alternatively you may run WeBIAS as a standalone HTTP/HTTPS server, providing its own SSL layer. In such a case you have to set `server_ssl_port` (most likely you will want to use default ports for HTTP and HTTPS: 80 and 443). You also have to provide SSL certificates as well. Variables `ssl_cert`, `ssl_key` and `ssl_cert_chain` should be set to respective filenames. Finally, `proxy` variable is set to `False`. Example:
 ```
-PROXY=False
-SERVER_PORT=80
-SERVER_SSL_PORT=443
-SERVER_HOST='0.0.0.0'
-SSL_CERT='/var/www/WeBIAS/cert/myhost.crt'
-SSL_KEY='/var/www/WeBIAS/cert/myhost.key'
-SSL_CERT_CHAIN='/var/www/WeBIAS/cert/ca.crt'
+proxy = False
+server_port = 80
+server_ssl_port = 443
+server_host = '0.0.0.0'
+ssl_cert = '/var/WeBIAS/cert/myhost.crt'
+ssl_key = '/var/WeBIAS/cert/myhost.key'
+ssl_cert_chain = '/var/WeBIAS/cert/ca.crt'
 ```
 
 *CAUTION:* Current version of CherrPy (3.6) has issues with uploading large files over secure connection.
 
-
-
-###  Files and directories
+####  Files and directories
 The locations of the following files and directories have to be provided:
 
 | *Variable name* | *Explanation* |
 |---|---|
-| BIAS_DIR | Location of the WeBIAS server |
-| DBCACHE_DIR | Directory where data files downloaded by biodb module will be stored |
-| PID_FILE | PID file |
-| LOG_ACCESS | Access log |
-| LOG_ERROR | Error log |
+| `pid_file` | location of a PID file |
+| `access_log` | access log |
+| `error_log` | error log |
 
-### MIME types
-Whenever WeBIAS is serving a file (static content or result of computation) it may send a proper MIME type based on its extension. `MIME_TYPES` is a dictionary, which can be extended to contain user defined MIME types.
+#### MIME types
+Whenever WeBIAS is serving a file (static content or result of computation) it may send a proper MIME type based on its extension. `mime_types` is a dictionary, which can be extended to contain user defined MIME types.
 
-### Administrator password
+#### Administrator password
 Before running WeBIAS for the first time, you have to set up an administrator account. To set or change the administrator password run WeBIAS with `--changepw` option:
 ```
 $ webiasd --changepw server_dir
