@@ -64,21 +64,33 @@ URL given in `db_url` has to conform to the SQLAlchemy syntax for URL of databas
 * `db_name` - name of a database
 
 ### `[Mail]` - E-mail address and account
-You have to provide name and e-mail address of the person responsible for the service (`MAIL_NAME` and `E_MAIL`). These will be shown in page footer. E-mail address will be obfuscated to avoid harvesting by bots.
+You have to provide name and e-mail address of the person responsible for the service (`admin_name` and `admin_email`). These will be shown in page footer. E-mail address will be obfuscated to avoid harvesting by bots.
 
 WeBIAS has to send e-mails to users. Therefore, you have to provide access to the SMTP server:
 
+* `smtp_host` - hostname of the SMTP server
+* `smtp_login` - username for the STMP server (if required)
+* `smtp_pasword` - password for the STMP server (if required)
+* `smtp_mail_from` - sender address for outgoing mails
+
+### `[Server]` - Configuration of the web server front end
+
+#### Server details
+You have to set the name of your server as well as its server. 
+
 | *Variable name* | *Explanation* |
 |---|---|
-| MAIL_HOST | SMTP host |
-| MAIL_ACC | Login |
-| MAIL_PASSWD | Password |
-| MAIL_FROM | Sender's address |
+| `name` | Name which will be included in page titles and other places |
+| `root` | Path where the root page will be served |
+| `server_url` | URL of the server including `root` |
+| `css_url` | URL of the main CSS file (there are some other CSS files, but the main one should contain all themable settings). |
 
-### Exposed ports and SSL
+Please note that `root` and `server_url` enable almost any conceivable proxy configuration. `server_url ` is the address of the main page as seen from outside, while `root ` contains the portion of the path, which should be processed be WeBIAS.
+
+#### Exposed ports and SSL
 WeBIAS may be deployed in two modes:
 
-#### Behind a proxy
+##### Behind a proxy
 Each solution has its pros and cons. If you want to embed WeBIAS in the larger structure (e.g. serve it as one of the many URLs in a domain) you should redirect HTTP request from the server for the domain to WeBIAS. If you use Apache, you should configure mod_proxy to forward requests to WeBIAS, e.g.:
 ```
 ProxyPass /WeBIAS_dir http://webias_host:port/WeBIAS_dir
@@ -99,7 +111,7 @@ And make sure the header is unset for insecure HTTP connections:
 ```
 If you run WeBIAS behind a proxy you should set `PROXY` to `True` in `config.py`. You should also set `SERVER_PORT` and `SERVER_HOST` (`0.0.0.0` or `localhost` are fine for most installations). There is no need to configure SSL within WeBIAS.
 
-#### Standalone HTTP server
+##### Standalone HTTP server
 Alternatively you may run WeBIAS as a standalone HTTP/HTTPS server, providing its own SSL layer. In such a case you have to set `SERVER_SSL_PORT` (most likely you will want to use default ports for HTTP and HTTPS: 80 and 443). You also have to provide SSL certificates as well. Variables `SSL_CERT`, `SSL_KEY` and `SSL_CERT_CHAIN` should be set to respective filenames. Finally, `PROXY` variable is set to `False`. Example:
 ```
 PROXY=False
@@ -113,17 +125,7 @@ SSL_CERT_CHAIN='/var/www/WeBIAS/cert/ca.crt'
 
 *CAUTION:* Current version of CherrPy (3.6) has issues with uploading large files over secure connection.
 
-### Server details
-You have to set the name of your server as well as its server. 
 
-| *Variable name* | *Explanation* |
-|---|---|
-| SERVER_NAME | Name which will be included in page titles and other places |
-| APP_ROOT | Path where the root page will be served |
-| SERVER_URL | URL of the server including APP_ROOT |
-| CSS_URL | URL of the main CSS file (there are some other CSS files, but the main one should contain all themable settings). |
-
-Please note that `APP_ROOT` and `SERVER_URL` enable almost any conceivable proxy configuration. `SERVER_URL` is the address of the main page as seen from outside, while `APP_ROOT` contains the portion of the path, which should be processed be WeBIAS.
 
 ###  Files and directories
 The locations of the following files and directories have to be provided:
