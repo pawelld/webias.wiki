@@ -1,7 +1,7 @@
 ## Requirements
 WeBIAS requires:
  * Python(>=2.6)
- * [CherryPy](http://www.cherrypy.org) (>=3.6)
+ * [CherryPy](http://www.cherrypy.org) (>=3.8)
  * [SQLAlchemy](http://www.sqlalchemy.org) (>=0.9)
  * WebHelpers (>=1.3)
  * [Genshi](http://genshi.edgewall.org) (>=0.7)
