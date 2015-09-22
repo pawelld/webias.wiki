@@ -182,7 +182,7 @@ Starting WeBIAS server
 #
 ```
 
-Alternatively you may run `webiasd` with a `--foreground` flag to prevent daemonization.
+Alternatively you may run `webiasd` with a `--foreground` flag to prevent daemonization. This is especially useful during the installation phase, because diagnostic messages in foreground mode are sent to standard output.
 
 ### Enable applications
 WeBIAS automatically detects application descriptions in the apps directory and pre-loads app definitions. However, each application has to be enabled by the administrator. To to this:
