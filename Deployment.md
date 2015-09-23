@@ -101,6 +101,8 @@ This field type may be used to input a molecular structure from file or a databa
 
 Form fields allowing upload and text input will be shown according to the `source` attribute.  
 
+This field type requires [BioPython](http://biopython.org).
+
 ### Groups
 In some cases it is beneficial to have a certain set of parameters to behave as a single entity. For example it may be desirable to have two mutually exclusive parameters (only one may be supplied), or two optional parameters that have to be entered both at the same time. This functionality may be achieved using a parameter group. It is described by a group tag which contains parameters belonging to the group and may have the following attributes:
 | *Name* | *Default value* | *Description* |
