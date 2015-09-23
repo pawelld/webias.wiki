@@ -124,7 +124,7 @@ Validation of the parameter groups proceeds as follows:
 Parameter groups may be nested.
 
 ### Variable number of parameters
-It is possible to render forms with a variable number of parameters. It may be particularly useful if an application is capable to operate on an arbitrary number of files or other arguments. The `<vargroup>` tag is similar in syntax to the `<group>` tag described above. It should contain one or more parameters. If more than one parameters are used, they behave an AND group during validation. The `<vargroup>` tag may have the following attributes:
+It is possible to render forms with a variable number of parameters. It may be particularly useful if an application is capable to operate on an arbitrary number of files or other arguments. The `<vargroup>` tag is similar in syntax to the `<group>` tag described above. It should contain one or more parameters. If several parameters are used, they behave like in AND group during validation. The `<vargroup>` tag may have the following attributes:
 
 | *Name* | *Default value* | *Description* |
 |---|---|---|
@@ -178,7 +178,7 @@ WeBIAS provides generic means for presenting parameters and results. They are de
 
 ## Grouping applications
 
-Applications may be organized in a tree-like structures. It is achieved be defining application groups which have the following syntax:
+Applications may be organized in a tree-like structures. It is achieved by defining application groups which have the following syntax:
 
 ````xml
 <appgroup id="Examples" name="Examples" info="WeBIAS examples">
