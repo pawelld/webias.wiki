@@ -9,6 +9,8 @@ WeBIAS requires:
  * MySQL server
  * importlib (built into Python from version 2.7)
 
+In order to use bioinformatics fields [BioPython](http://biopython.org) has to be installed.
+
 ## Installation
 
 ### Download and unpack the current version of WeBIAS
