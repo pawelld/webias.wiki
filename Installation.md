@@ -54,7 +54,7 @@ $ webias-createdir [--withexamples] /var/webias/my_server
 
 The `--withexamples` option installs sample application definitions.
 
-Adjust the configuratiom file (`conf/config.ini`). It is divided into several sections.
+Adjust the configuration file (`conf/config.ini`). It is divided into several sections.
 
 ### `[Database]` - Database connection
 URL given in `db_url` has to conform to the SQLAlchemy syntax for URL of database resources (see [documentation](http://docs.sqlalchemy.org/en/rel_0_7/core/engines.html?highlight=url#database-urls)). WeBIAS has been developed and tested with MySQL, but any database supported by SQLAlchemy can, in principle, be used. For convenience `db_url` is by default set to a template populated by values given in:
@@ -72,6 +72,8 @@ WeBIAS has to send e-mails to users. Therefore, you have to provide access to th
 * `smtp_login` - username for the STMP server (if required)
 * `smtp_pasword` - password for the STMP server (if required)
 * `smtp_mail_from` - sender address for outgoing mails
+
+The server will start even if these options are not set. However sending e-mails will fail without any notification to users. Unsent messages will be logged in error log.
 
 ### `[Server]` - Configuration of the web server front end
 
@@ -123,16 +125,17 @@ ssl_key = '/var/WeBIAS/cert/myhost.key'
 ssl_cert_chain = '/var/WeBIAS/cert/ca.crt'
 ```
 
-*CAUTION:* Current version of CherrPy (3.6) has issues with uploading large files over secure connection.
-
 ####  Files and directories
-The locations of the following files and directories have to be provided:
+The locations of the following files and directories can be set:
 
 | *Variable name* | *Explanation* |
 |---|---|
 | `pid_file` | location of a PID file |
 | `access_log` | access log |
 | `error_log` | error log |
+
+WeBIAS will work without filenames for logs. `pid_file` has a reasonable preset in default `config.ini`.
+
 
 #### MIME types
 Whenever WeBIAS is serving a file (static content or result of computation) it may send a proper MIME type based on its extension. `mime_types` is a dictionary, which can be extended to contain user defined MIME types.
@@ -153,7 +156,7 @@ There are three schedulers available. Batch scheduler (`batch`) executes jobs on
 |`sleep_time` | Scheduler loop delay (in seconds) |
 | `apps` | A list containing IDs of applications for which requests will be handled. If left empty all applications will be served. |
 
-Filenames should probably be left with their default values unless they conflict with temporary files created by the application.
+Filenames (`*_file`) should probably be left with their default values unless they conflict with temporary files created by applications.
 
 Only one scheduler with a given ID may be run. If for some reason a scheduler would fail to release its lock, it can be done manually by running a scheduler with the `--removelock` option.
 
@@ -169,7 +172,7 @@ Re-enter password:
 ## Testing
 
 ### Start WeBIAS
-Start WeBIAS with a service script:
+Start WeBIAS by calling `webiasd`:
 ```
 $ webiasd server_dir
 Starting WeBIAS server
@@ -179,7 +182,7 @@ Starting WeBIAS server
 [17/Dec/2012:17:20:29] ENGINE Bus STARTING
 [17/Dec/2012:17:20:29] ENGINE Forking once.
 [17/Dec/2012:17:20:29] ENGINE Forking twice.
-#
+$
 ```
 
 Alternatively you may run `webiasd` with a `--foreground` flag to prevent daemonization. This is especially useful during the installation phase, because diagnostic messages in foreground mode are sent to standard output.
@@ -190,6 +193,22 @@ WeBIAS automatically detects application descriptions in the apps directory and 
  2. Go to Administration Panel>Applications.
  3.  Enable applications.
 
+### Start scheduler
+
+Start scheduler by directly calling `webiasschedd`:
+
+```
+$ sudo webiasschedd server_dir
+[23/Sep/2015:14:39:19] ENGINE Listening for SIGHUP.
+[23/Sep/2015:14:39:19] ENGINE Listening for SIGTERM.
+[23/Sep/2015:14:39:19] ENGINE Listening for SIGUSR1.
+[23/Sep/2015:14:39:19] ENGINE Bus STARTING
+[23/Sep/2015:14:39:19] ENGINE Starting up DB logging
+[23/Sep/2015:14:39:19] ENGINE Forking once.
+[23/Sep/2015:14:39:19] ENGINE Forking twice.
+```
+
+WeBIAS scheduler uses Cherrypy for thread management, daemonization and logging. It can be run with a `--foreground` option like `webiasd`.
 
 ## Source distribution
 Since WeBIAS is made available under the [GNU Affero General Public Licence](http://www.gnu.org/licenses/agpl-3.0.html) you are obliged to make the source code of your installation available for download. To make it easier in the most typical cases we have provided a script called `webias-createsource` which packs all files checked out from the Subversion repository and puts a file `source.zip` in the `media` subdirectory in a given server directory. It should be refreshed after every change to WeBIAS source code.
