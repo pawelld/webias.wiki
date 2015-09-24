@@ -10,9 +10,22 @@ This page is available to all authenticated users. It shows a list of all reques
 
 ## *Administration panel*
 
+This page allows access to all administrative actions, which can be performed through web GUI.
+
 ### *Applications*
 
+This page shows a list of all applications for which XML configuration files have been found in the server directory. Several entries in each row are (or may be) clickable:
+
+* XML definition can be downloaded by clicking a link
+* Clicking on the number of request of a particular kind opens a page containing a list of these requests
+* Applications can be enabled or disabled
+* The rightmost column allows to set access permissions to a given application. Available options are: E - everybody, P - power users, A - administrator only.
+
 ### *Requests*
+
+This page shows a list of all requests. 
+
+
 
 ### *Schedulers*
 
