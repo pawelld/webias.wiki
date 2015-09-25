@@ -97,5 +97,4 @@ $ sudo webiasd --changepw .
 Enter administrator e-mail: 
 Enter password: 
 Re-enter password: 
-$
 ```
