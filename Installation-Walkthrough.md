@@ -66,5 +66,5 @@ Change into conf subdirectory in the created WeBIAS directory and use your prefe
 
 ```
 $ cd /var/webias/my_server/conf/
-$ vim config.ini
+$ sudo vim config.ini
 ```
