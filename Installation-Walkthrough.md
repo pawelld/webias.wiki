@@ -3,15 +3,15 @@
 ```
 $ sudo easy_install webias
 Searching for webias
-Best match: WeBIAS 1.0.0
-Processing WeBIAS-1.0.0-py2.7.egg
-Adding WeBIAS 1.0.0 to easy-install.pth file
+Best match: WeBIAS 1.0.1
+Processing WeBIAS-1.0.1-py2.7.egg
+Adding WeBIAS 1.0.1 to easy-install.pth file
 Installing webias-createsource script to /usr/local/bin
 Installing webias-createdir script to /usr/local/bin
 Installing webiasd script to /usr/local/bin
 Installing webiasschedd script to /usr/local/bin
 
-Using /usr/local/lib/python2.7/dist-packages/WeBIAS-1.0.0-py2.7.egg
+Using /usr/local/lib/python2.7/dist-packages/WeBIAS-1.0.1-py2.7.egg
 Processing dependencies for webias
 Finished processing dependencies for webias
 ```
@@ -62,9 +62,19 @@ Create WeBIAS server directory using `webias-createdir` command.
 $ sudo webias-createdir /var/webias/my_server
 ```
 
-Change into conf subdirectory in the created WeBIAS directory and use your preferred editor (e.g. VIM) to edit `config.ini` configuration file.
+Change to the created WeBIAS directory and use your preferred editor (e.g. VIM) to edit `config.ini` configuration file located in the `conf` subdirectory.
 
 ```
-$ cd /var/webias/my_server/conf/
-$ sudo vim config.ini
+$ cd /var/webias/my_server/
+$ sudo vim conf/config.ini
 ```
+This is the unmodified `config.ini` file. Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
+[config1.png]
+
+In the [Database] section uncomment all the variables and set db_login and db_password to match the values you chose when creating your MySQL database.
+
+In order to send e-mails to users you need to provide e-mail account settings in the [Mail] section. Set the name and e-mail address of the site administrator to display in the webpage footer.
+
+[config2.png]
+
+[config2.png]
