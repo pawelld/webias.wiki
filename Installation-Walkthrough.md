@@ -20,7 +20,8 @@ Finished processing dependencies for webias
 
 ```
 $ sudo mysql -p
-Enter password:Welcome to the MySQL monitor.  Commands end with ; or \g.
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 40
 Server version: 5.5.44-0ubuntu0.14.04.1 (Ubuntu)
 
