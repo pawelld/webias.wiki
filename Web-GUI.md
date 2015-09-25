@@ -87,6 +87,39 @@ The following privileges can be set for each scheduler:
 * *Receive reports* - receive cyclic reports on scheduler activity
 * *View requests* - view all request processed by the scheduler (including password protected requests submitted by registered users)
 
+## *Statistics*
+
+### *Errors*
+
+Shows a list of exceptions which were encountered by a WeBIAS server. There is the following data for each entry:
+
+* date
+* remote IP
+* remote domain
+* URL
+* HTTP request status
+* session ID
+* raw HTTP request	
+* Python traceback
+
+### *Hits*
+
+Shows a list of recent HTTP requests.
+
+### *Server log*
+
+Shows recent entries in the log.
+
+### *Sessions*
+
+Shows recent sessions. A session is a continuous series of hits made from one IP address. Lists of hits and requests made during a session are available as well.
+
+## *Reports*
+
+### *Applications*
+### *Schedulers*
+### *WeBIAS server*
+
 
 ## Recovering lost password
 
