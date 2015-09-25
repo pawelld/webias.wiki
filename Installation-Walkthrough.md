@@ -35,7 +35,7 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> 
 ```
-Type the following commands into the mysql command line:
+Type the following commands into the mysql command line to create WeBIAS database and user:
 ```
 mysql> CREATE DATABASE WeBIAS; 
 Query OK, 1 row affected (0.78 sec) 
@@ -48,4 +48,23 @@ Query OK, 0 rows affected (0.01 sec)
 
 mysql> SET PASSWORD FOR WeBIAS@localhost = PASSWORD('XXX'); 
 Query OK, 0 rows affected (0.00 sec)
+```
+
+Exit mysql commandline
+
+```
+mysql> exit;
+Bye
+```
+Create WeBIAS server directory using webias-createdir
+
+```
+$ sudo webias-createdir /var/webias/my_server
+```
+
+Change into conf subdirectory in the created WeBIAS directory and use your preferred editor (e.g. VIM) to edit `config.ini` configuration file.
+
+```
+$ cd /var/webias/my_server/conf/
+$ vim config.ini
 ```
