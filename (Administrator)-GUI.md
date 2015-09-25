@@ -23,11 +23,27 @@ This page shows a list of all applications for which XML configuration files hav
 
 ### *Requests*
 
-This page shows a list of all requests. 
+This page shows a list of all requests. Each request can be displayed, deleted or rerun. Requests can have one of the following statuses:
 
-
+* READY -- request has been submitted, but not undertaken by any scheduler
+* PROCESSING -- request has been accepted by a scheduler (it may still be waiting in a job queue)
+* FINISHED -- request has been processed successfully, results are available
+* FAILED -- processing has failed
 
 ### *Schedulers*
+
+This page shows WeBIAS schedulers which accept jobs from this server. Request processed by each scheduler can be viewed by clicking the respective number. Column labeled *Last active* shows when a scheduler accessed a database for the last time. If it is too far in the past, it indicates that a scheduler is not working properly.
+
+#### Log
+
+An event log of a scheduler.
+
+#### Locks
+
+List of locks made by a scheduler. These locks guarantee, that two schedulers with the same ID cannot operate simultaneously. Schedulers tries to create a lock immediately after launch, and removes it when finished. If a scheduler crashes, its lock has to be removed manually by running `webiasschedd` with a flash `--removelock`. Locks can have one of the following statuses:
+
+* NORMAL -- lock is still active or has been removed normally
+* FORCED -- lock has been removed manually after scheduler crash
 
 ### *Users*
 
