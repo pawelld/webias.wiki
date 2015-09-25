@@ -38,16 +38,18 @@ mysql>
 Type the following commands into the mysql command line to create WeBIAS database and user:
 ```
 mysql> CREATE DATABASE WeBIAS; 
-Query OK, 1 row affected (0.78 sec) 
+Query OK, 1 row affected (0.00 sec) 
 
 mysql> CREATE USER WeBIAS@localhost; 
 Query OK, 0 rows affected (0.00 sec) 
 
 mysql> GRANT ALL PRIVILEGES ON WeBIAS.* TO WeBIAS@localhost; 
-Query OK, 0 rows affected (0.01 sec) 
+Query OK, 0 rows affected (0.00 sec) 
 
 mysql> SET PASSWORD FOR WeBIAS@localhost = PASSWORD('XXX'); 
 Query OK, 0 rows affected (0.00 sec)
+
+mysql>
 ```
 
 Exit mysql commandline
@@ -89,4 +91,11 @@ To enable default scheduler uncomment `type`, `sched_id`, `work_dir` and `runner
 
 [config5.png]
 
-Save the file and quit the editor. Still in the webias server directory type
+Save the file and quit the editor. Still in the webias server directory set the administrator's e-mail address and password for the default `admin` account.
+```
+$ sudo webiasd --changepw .
+Enter administrator e-mail: 
+Enter password: 
+Re-enter password: 
+$
+```
