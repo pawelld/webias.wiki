@@ -16,7 +16,7 @@ Processing dependencies for webias
 Finished processing dependencies for webias
 ```
 
-**Create MySQL database**
+**Connect to MySQL server**
 
 ```
 $ sudo mysql -p
