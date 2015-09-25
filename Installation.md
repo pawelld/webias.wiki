@@ -21,7 +21,7 @@ python ./setup.py install
 
 Alternatively WeBIAS can be downloaded from the PyPI repository e.g. using `easy-install`:
 ```
-easy-install webias
+easy_install webias
 ```
 
 ### Create a MySQL database and a user with all necessary privileges
