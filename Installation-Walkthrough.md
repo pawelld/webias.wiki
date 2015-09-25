@@ -71,6 +71,7 @@ $ cd /var/webias/my_server/
 $ sudo vim conf/config.ini
 ```
 This is the unmodified `config.ini` file. Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
+
 [config1.png]
 
 In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
