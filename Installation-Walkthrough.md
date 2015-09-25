@@ -35,3 +35,17 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> 
 ```
+Type the following commands into the mysql command line:
+```
+mysql> CREATE DATABASE WeBIAS; 
+Query OK, 1 row affected (0.78 sec) 
+
+mysql> CREATE USER WeBIAS@localhost; 
+Query OK, 0 rows affected (0.00 sec) 
+
+mysql> GRANT ALL PRIVILEGES ON WeBIAS.* TO WeBIAS@localhost; 
+Query OK, 0 rows affected (0.01 sec) 
+
+mysql> SET PASSWORD FOR WeBIAS@localhost = PASSWORD('XXX'); 
+Query OK, 0 rows affected (0.00 sec)
+```
