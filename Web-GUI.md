@@ -10,7 +10,7 @@ This page is available to all authenticated users. It shows a list of all reques
 
 ## *Administration panel*
 
-This page allows access to all administrative actions, which can be performed through web GUI.
+This page allows access to all administrative actions, which can be performed through web GUI. It is available to the administrator and permitted power users.
 
 ### *Applications*
 
@@ -47,9 +47,45 @@ List of locks made by a scheduler. These locks guarantee, that two schedulers wi
 
 ### *Users*
 
+This pages shows a list of all users. There are four different types of entries in this list:
 
+* *Anonymous* - first row in the table pertains to activity of anonymous users
+* *admin* - administrator
+* registered users
+* unregistered users
 
+Registered users can have one of the following statuses:
 
+* *OK* - confirmed and active account
+* *NEW* - newly registered, activation e-mail sent
+* *BLOCKED* - user blocked by the administrator
+
+The following options are available for each user (some do not apply to all types):
+
+* requests submitted by the users can be viewed
+* *Delete* - delete account (applies to users not having submitted any requests)
+* *Resend* - resend activation e-mail (applies to unconfirmed registered users)
+* *Block* - block user access (applies to registered users)
+* *Unblock* - unblock user access (applies to blocked users)
+* *Role* - change user's role (normal or power user)
+* *ACL* - edit permissions (applies to power users)
+
+#### *ACL*
+
+This page allows to set permissions of a given user to perform administrative tasks on chosen applications and/or schedulers.
+
+The following privileges can be set for each application:
+
+* *Administration* - perform administrative tasks (currently enable/disable application, view XML description)
+* *Submit queries* - submit queries to application with *A* permission
+* *Receive reports* - receive cyclic reports on application activity
+* *View requests* - view all request submitted for the application (including password protected requests submitted by registered users)
+
+The following privileges can be set for each scheduler:
+
+* *Administration* - perform administrative tasks (currently view logs)
+* *Receive reports* - receive cyclic reports on scheduler activity
+* *View requests* - view all request processed by the scheduler (including password protected requests submitted by registered users)
 
 
 ## Recovering lost password
