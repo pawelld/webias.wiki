@@ -89,6 +89,8 @@ The following privileges can be set for each scheduler:
 
 ## *Statistics*
 
+Usage statistics of the server. This page is available to administrator and permitted power users.
+
 ### *Errors*
 
 Shows a list of exceptions which were encountered by a WeBIAS server. There is the following data for each entry:
@@ -116,10 +118,47 @@ Shows recent sessions. A session is a continuous series of hits made from one IP
 
 ## *Reports*
 
+This page allows administrator and permitted power users to edit their preferences for receiving periodic reports of site activity.
+
+For each kind of report the following frequencies are available:
+
+* *N* - never
+* *W* - weekly
+* *D* - daily
+* *H* - hourly
+* *M* - every minute
+
+If a report has been ever prepared, date of the last report is given.
+
 ### *Applications*
+
+The following reports for each application are available:
+
+* *Failed* - failed requests
+* *Submitted* - submitted requests
+* *Waiting* - requests which are waiting
+* *Successful* - requests successfully fulfilled
+
 ### *Schedulers*
+
+The following reports for each scheduler are available:
+
+* *Failure* - failed requests
+* *Success* - requests successfully fulfilled
+* *Processing* - requests being processed
+* *Start/stop* - start/stop events
+* *No response* - scheduler not responding
+
 ### *WeBIAS server*
 
+The following reports are available:
+
+* *Heartbeat* - trivial report confirming, that the server is running
+* *New sessions* - HTTP sessions
+* *Server log* - new entries in server log
+* *User login* - user login events
+* *User registration* - newly registered users
+* *Web errors* - failed HTTP requests
 
 ## Recovering lost password
 
