@@ -1,4 +1,4 @@
-### 1. Install WeBIAS
+### 1. Download WeBIAS from the Python Package Index
 ```
 $ sudo easy_install webias
 Searching for webias
