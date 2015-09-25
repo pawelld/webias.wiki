@@ -1,4 +1,5 @@
-### 1. Download WeBIAS from the Python Package Index
+**Download WeBIAS from the Python Package Index**
+
 ```
 $ sudo easy_install webias
 Searching for webias
@@ -13,4 +14,23 @@ Installing webiasschedd script to /usr/local/bin
 Using /usr/local/lib/python2.7/dist-packages/WeBIAS-1.0.0-py2.7.egg
 Processing dependencies for webias
 Finished processing dependencies for webias
+```
+
+**Create MySQL database**
+
+```
+$ sudo mysql -p
+Enter password:Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 40
+Server version: 5.5.44-0ubuntu0.14.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2015, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> 
 ```
