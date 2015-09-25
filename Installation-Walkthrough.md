@@ -1,4 +1,4 @@
-### Install WeBIAS
+### 1. Install WeBIAS
 ```
 $ sudo easy_install webias
 Searching for webias
