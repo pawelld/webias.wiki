@@ -56,7 +56,7 @@ Exit mysql commandline
 mysql> exit;
 Bye
 ```
-Create WeBIAS server directory using webias-createdir
+Create WeBIAS server directory using `webias-createdir` command.
 
 ```
 $ sudo webias-createdir /var/webias/my_server
