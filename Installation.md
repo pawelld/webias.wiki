@@ -200,7 +200,7 @@ WeBIAS automatically detects application descriptions in the apps directory and 
 Start scheduler by directly calling `webiasschedd`:
 
 ```
-$ sudo webiasschedd server_dir
+$ webiasschedd server_dir
 [23/Sep/2015:14:39:19] ENGINE Listening for SIGHUP.
 [23/Sep/2015:14:39:19] ENGINE Listening for SIGTERM.
 [23/Sep/2015:14:39:19] ENGINE Listening for SIGUSR1.
