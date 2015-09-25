@@ -71,10 +71,22 @@ $ sudo vim conf/config.ini
 This is the unmodified `config.ini` file. Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
 [config1.png]
 
-In the [Database] section uncomment all the variables and set db_login and db_password to match the values you chose when creating your MySQL database.
+In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
 
 In order to send e-mails to users you need to provide e-mail account settings in the [Mail] section. Set the name and e-mail address of the site administrator to display in the webpage footer.
 
 [config2.png]
 
-[config2.png]
+In the [Server] section choose a name for you WeBIAS site, set the url address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address and, you could use the following configuration:
+
+[config3.png]
+
+Unconmment `access_log` and `error_log` fields. Their default values are safe to use in most cases.
+
+[config4.png]
+
+To enable default scheduler uncomment `type`, `sched_id`, `work_dir` and `runner` fields in the [Scheduler] section.
+
+[config5.png]
+
+Save the file and quit the editor. Still in the webias server directory type
