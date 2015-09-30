@@ -72,27 +72,64 @@ Change to the created WeBIAS directory and use your preferred editor (e.g. VIM) 
 $ cd /var/webias/my_server/
 $ sudo vim conf/config.ini
 ```
-This is the unmodified `config.ini` file. Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
-
-[config1.png]
+Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
 
 In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
 
+```
+db_login = WeBIAS
+db_password = XXX
+db_host = localhost
+db_name = WeBIAS
+```
 In order to send e-mails to users you need to provide e-mail account settings in the [Mail] section. Set the name and e-mail address of the site administrator to display in the webpage footer.
 
-[config2.png]
+```
+smtp_login = webias
+smtp_password = XXX
+smtp_host = smtp.mydomain.com
+smtp_mail_from = webias@mydomain.com
+```
+
+```
+smtp_login = webias
+smtp_password = XXX
+smtp_host = smtp.mydomain.com
+smtp_mail_from = webias@mydomain.com
+```
 
 In the [Server] section choose a name for you WeBIAS site, set the url address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address and, you could use the following configuration:
 
-[config3.png]
+```
+name = WeBIAS site
+root = /
+server_url = localhost/%(root)s
+css_url = %(root)s/media/WeBIAS.css
+
+proxy = False
+server_host = 0.0.0.0
+server_port = 80
+```
 
 Unconmment `access_log` and `error_log` fields. Their default values are safe to use in most cases.
 
-[config4.png]
+```
+access_log = /var/log/WeBIAS/access.log
+error_log = /var/log/WeBIAS/error.log
+```
 
 To enable default scheduler uncomment `type`, `sched_id`, `work_dir` and `runner` fields in the [Scheduler] section.
 
-[config5.png]
+```
+type = slurm
+sched_id = Default
+cmd_file = BIAS.cmd
+err_file = BIAS.status
+res_file = BIAS.result
+work_dir = /var/spool/WeBIAS/
+runner = /var/webias/my_server/runner.py
+pid_file = /tmp/WeBIASsched-%(sched_id)s.pid
+```
 
 Save the file and quit the editor. Still in the webias server directory set the administrator's e-mail address and password for the default `admin` account.
 ```
