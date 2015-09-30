@@ -138,6 +138,8 @@ Re-enter password:
 ```
 **Start server**
 
+Start WeBIAS server by typing the following command:
+
 ```
 $ sudo webiasd .
 [30/Sep/2015:16:24:19] ENGINE Listening for SIGHUP.
@@ -150,4 +152,29 @@ $ sudo webiasd .
 [30/Sep/2015:16:24:19] ENGINE Forking once.
 $ [30/Sep/2015:16:24:19] ENGINE Forking twice.
 ```
+To run your tasks you need to start the scheduler process. Type the following command in the console window:
+```
+$ sudo webiasschedd .
+[30/Sep/2015:20:59:08] ENGINE Listening for SIGHUP.
+[30/Sep/2015:20:59:08] ENGINE Listening for SIGTERM.
+[30/Sep/2015:20:59:08] ENGINE Listening for SIGUSR1.
+[30/Sep/2015:20:59:08] ENGINE Bus STARTING
+[30/Sep/2015:20:59:08] ENGINE Starting up DB logging
+[30/Sep/2015:20:59:08] ENGINE Forking once.
+[30/Sep/2015:20:59:08] ENGINE Forking twice.
+```
+If everything went right you should be able to see WeBIAS main site by entering http://localhost/my_webias into the address bar of your web browser.
+
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config7.png)
+
+Click "Log in" and type in the default login name (admin) and the password you set.
+
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config8.png)
+
+This is the administrator's main page.
+
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config9.png)
+
+Navigate to Administration Panel - Schedulers. You should be able to see that the default scheduler is running.
+
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
