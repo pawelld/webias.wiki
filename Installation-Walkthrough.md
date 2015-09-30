@@ -115,4 +115,4 @@ $ sudo webiasd .
 [30/Sep/2015:16:24:19] ENGINE Forking once.
 $ [30/Sep/2015:16:24:19] ENGINE Forking twice.
 ```
-[WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config7.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config7.png)
