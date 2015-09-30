@@ -92,17 +92,15 @@ smtp_mail_from = webias@mydomain.com
 ```
 
 ```
-smtp_login = webias
-smtp_password = XXX
-smtp_host = smtp.mydomain.com
-smtp_mail_from = webias@mydomain.com
+admin_name = Joe Admin
+admin_email = joe@mydomain.com
 ```
 
-In the [Server] section choose a name for you WeBIAS site, set the url address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address and, you could use the following configuration:
+In the [Server] section choose a name for you WeBIAS site, set the url address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address, you could use the following configuration:
 
 ```
 name = WeBIAS site
-root = /
+root = /my_webias
 server_url = localhost/%(root)s
 css_url = %(root)s/media/WeBIAS.css
 
