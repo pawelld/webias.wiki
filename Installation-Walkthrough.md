@@ -95,7 +95,8 @@ To enable default scheduler uncomment `type`, `sched_id`, `work_dir` and `runner
 Save the file and quit the editor. Still in the webias server directory set the administrator's e-mail address and password for the default `admin` account.
 ```
 $ sudo webiasd --changepw .
-Enter administrator e-mail: 
+Enter administrator e-mail: webiasadmin@mydomain.com
 Enter password: 
 Re-enter password: 
 ```
+
