@@ -178,3 +178,5 @@ This is the administrator's main page.
 Navigate to Administration Panel - Schedulers. You should be able to see that the default scheduler is running.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
+
+**Creating your own application**
