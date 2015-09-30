@@ -58,6 +58,8 @@ Exit mysql commandline
 mysql> exit;
 Bye
 ```
+**Configure WeBIAS server**
+
 Create WeBIAS server directory using `webias-createdir` command.
 
 ```
