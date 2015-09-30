@@ -101,4 +101,17 @@ Enter administrator e-mail: webiasadmin@mydomain.com
 Enter password: 
 Re-enter password: 
 ```
+**Start server**
 
+```
+$ sudo webiasd .
+[30/Sep/2015:16:24:19] ENGINE Listening for SIGHUP.
+[30/Sep/2015:16:24:19] ENGINE Listening for SIGTERM.
+[30/Sep/2015:16:24:19] ENGINE Listening for SIGUSR1.
+[30/Sep/2015:16:24:19] ENGINE Invalid or missing server_map.xml.
+[30/Sep/2015:16:24:19] ENGINE Option server_ssl_port not set and WeBIAS is not acting as a proxy. SSL will be disabled, and all connections will be unencrypted. DO NOT USE THIS CONFIGURATION IN THE PRODUCTION ENVIRONMENT.
+[30/Sep/2015:16:24:19] ENGINE Bus STARTING
+[30/Sep/2015:16:24:19] ENGINE Starting up DB logging
+[30/Sep/2015:16:24:19] ENGINE Forking once.
+$ [30/Sep/2015:16:24:19] ENGINE Forking twice.
+```
