@@ -233,7 +233,7 @@ this is where you'll keep all your files.
 
 TODO
 
-Before anyone will be able to use your service, log into WeBIAS as an administrator, navigate to Administration panel - Applications. Click letter `A` in the `Change perm.` column to enable your application for everyone.
+Make sure your application is listed on the main WeBIAS page
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
 
