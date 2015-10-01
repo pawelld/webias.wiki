@@ -282,7 +282,6 @@ Create `templates/random/result_table.genshi` file with the following content:
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
 <div id="center">
 
-
 	<p>${result.tree.response}</p>
 
 </div>
@@ -294,7 +293,7 @@ Before anyone can submit data, you need to enable the application. Login to WeBI
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
 
-Click `Enable` in the 'Action' column.
+Click `Enable` in the `Action` column.
 
 Now your application is listed on the main WeBIAS page.
 
