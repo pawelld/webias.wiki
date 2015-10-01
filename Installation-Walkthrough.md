@@ -274,6 +274,6 @@ On clicking the link you'll be taken to the application submit page. This is how
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config13.png)
 
-Fill in the textfields and click `Submit` - your request is scheduled.
+Fill in the textfields and click `Submit`. Your request is scheduled to run.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config14.png)
