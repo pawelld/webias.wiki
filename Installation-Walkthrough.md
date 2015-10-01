@@ -266,7 +266,14 @@ Before anyone can submit data, you need to enable the application. Login to WeBI
 
 Click `Enable` in the 'Action' column.
 
-Now your application is listed on the main WeBIAS page
+Now your application is listed on the main WeBIAS page.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config12.png)
 
+On clicking the link you'll be taken to the application submit page. This is how it looks like for an unregistered (anonymous) user. Note that you will not be asked to enter your e-mail address if you're logged in.
+
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config13.png)
+
+Fill in the textfields and click `Submit` - your request is scheduled.
+
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config14.png)
