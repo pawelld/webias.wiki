@@ -262,11 +262,11 @@ TODO template
 
 Before anyone can submit data, you need to enable the application. Login to WeBIAS as an administrator, navigate to Administration panel - Applications. 
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
 
 Click `Enable` in the 'Action' column.
 
 Now your application is listed on the main WeBIAS page
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config12.png)
 
