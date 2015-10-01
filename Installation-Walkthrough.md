@@ -179,50 +179,53 @@ Navigate to Administration Panel - Schedulers. You should be able to see that th
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
 
-**Creating your own application - a random number generator**
+**Creating your own application - a random numbers generator**
 
-Create random.xml file in the apps/ subdirectory.
+Create rand.xml file in the apps/ subdirectory.
 ```
-$ vim apps/random.xml
+$ vim apps/rand.xml
 ```
 Copy the following content into the file and save it.
 
-``` TODO
-<bias>
+``` <bias>
 
-<application id="random" name="random" info="Random Number Generator">
+<application id="Random" name="Random" info="Random Numbers Generator">
     <description>
-                Generate a random numbers in a specific range!
+		Generate random numbers from a specific range!
     </description>
     <setup>
-                <help_url>/random/help</help_url>
-        <param_template>/var/webias/my_server/random/test.py --count="${count.PCDATA}" --first=${mood.PCDATA} --last=$(last.PCDATA}</param_template>
-                <param_table_template>random/param_table.genshi</param_table_template>
+		<help_url>/random/page/random/help</help_url>
+        <param_template>/var/webias/my_server/random/rand.py --count="${count.PCDATA}" --first=${first.PCDATA} --last=$(last.PCDATA}</param_template>
+		<param_table_template>/var/webias/my_server/random/param_table.genshi</param_table_template>
     </setup>
-
+    
     <parameters>
-                <email/>
-                <section id="SectionInput" title="Test application"/>
-                <text
-                        id="name"
-                        name="Name"
-                        tip="What is you name?"
-                        info="name"
-                        optional="no"
-                        help="#name"TODO
-                />
+		<email/>
+		<section id="SectionInput" title="Random numbers generator"/>
+		<text
+			id="count"
+			name="How many numbers to generate"
+			info="count"
+			optional="no"
+		/>
 
-                <select id="mood" name="How are you?" info="mood" optional="no" tip="C'mon, just tell me." help="#mood" >
-                        <option value="0" text="Fine, thanks."/>
-                        <option value="1" text="Not bad."/>
-                        <option value="2" text="Don't even ask."/>
-                        <option value="3" text="Go away you insensitive clod."/>
-                </select>
+		<text
+			id="first"
+			name="Beginning of range"
+			info="first"
+			optional="no"
+		/>
+
+		<text
+			id="last"
+			name="End of range"
+			info="last"
+			optional="no"
+		/>
     </parameters>
 </application>
 
 </bias>
-
 ```
 
 Now create a subdirectory for the application:
