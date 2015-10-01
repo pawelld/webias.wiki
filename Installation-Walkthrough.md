@@ -181,9 +181,9 @@ Navigate to Administration Panel - Schedulers. You should be able to see that th
 
 **Creating your own application - a random numbers generator**
 
-Create rand.xml file in the apps/ subdirectory.
+Create random.xml file in the apps/ subdirectory.
 ```
-$ vim apps/rand.xml
+$ vim apps/random.xml
 ```
 Copy the following content into the file and save it.
 
@@ -232,7 +232,7 @@ Now create a subdirectory for the application:
 ```
 $ mkdir rand/
 ```
-This is where you'll keep all your files. Create `rand.py` and paste the following content:
+This is where you'll keep all your files. Create `rand/rand.py` and paste in the following content:
 
 ```
 #!/usr/bin/python
@@ -258,11 +258,15 @@ response='Your %s random numbers are: %s.'%(options.count, ', '.join(numbers))
  
 print "<TestResult><response>%s</response></TestResult>"%response
 ```
+TODO template
 
+Before anyone can submit data, you need to enable the application. Login to WeBIAS as an administrator, navigate to Administration panel - Applications. 
 
-TODO
+![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
 
-Make sure your application is listed on the main WeBIAS page
+Click `Enable` in the 'Action' column.
+
+Now your application is listed on the main WeBIAS page
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
 
