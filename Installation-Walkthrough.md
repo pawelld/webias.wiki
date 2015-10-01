@@ -259,7 +259,7 @@ response='Your %s random numbers are: %s.'%(options.count, ', '.join(numbers))
  
 print "<TestResult><response>%s</response></TestResult>"%response
 ```
-Create `templates/random/` subdirectory for templates for displaying requests' parameters and results.
+Create `templates/random/` subdirectory for displaying requests' parameters and results templates.
 
 ```
 $ sudo mkdir templates/random/
@@ -275,9 +275,20 @@ Create `templates/random/param_table.genshi` file with the following content:
 
 </div>
 </html>
-
-
 ```
+
+Create `templates/random/result_table.genshi` file with the following content:
+```
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
+<div id="center">
+
+
+	<p>${result.tree.response}</p>
+
+</div>
+</html>
+```
+
 
 Before anyone can submit data, you need to enable the application. Login to WeBIAS as an administrator, navigate to Administration panel - Applications. 
 
