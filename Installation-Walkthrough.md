@@ -183,7 +183,7 @@ Navigate to Administration Panel - Schedulers. You should be able to see that th
 
 Create random.xml file in the apps/ subdirectory.
 ```
-$ vim apps/random.xml
+$ sudo vim apps/random.xml
 ```
 Copy the following content into the file and save it.
 
@@ -195,8 +195,9 @@ Copy the following content into the file and save it.
 		Generate random numbers from a specific range!
     </description>
     <setup>
-        <param_template>/var/webias/my_server/rand/rand.py --count="${count.PCDATA}" --first=${first.PCDATA} --last=$(last.PCDATA}</param_template>
-		<param_table_template>/var/webias/my_server/rand/param_table.genshi</param_table_template>
+        <param_template>/var/webias/my_server/random/rand.py --count=${count.PCDATA} --first=${first.PCDATA} --last=${last.PCDATA}</param_template>
+		<param_table_template>/var/webias/my_server/templates/random/param_table.genshi</param_table_template>
+<result_table_template>/var/webias/my_server/random/result_table.genshi</result_table_template>
     </setup>
     
     <parameters>
@@ -230,9 +231,9 @@ Copy the following content into the file and save it.
 
 Now create a subdirectory for the application:
 ```
-$ mkdir rand/
+$ sudo mkdir random/
 ```
-This is where you'll keep all your files. Create `rand/rand.py` and paste in the following content:
+This is where you'll keep your program. Create `random/rand.py` and paste in the following content:
 
 ```
 #!/usr/bin/python
@@ -258,7 +259,25 @@ response='Your %s random numbers are: %s.'%(options.count, ', '.join(numbers))
  
 print "<TestResult><response>%s</response></TestResult>"%response
 ```
-TODO template
+Create `templates/random/` subdirectory for templates for displaying requests' parameters and results.
+
+```
+$ sudo mkdir templates/random/
+```
+
+Create `templates/random/param_table.genshi` file with the following content:
+```
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
+<div id="center">
+
+	<p><strong>Numbers to generate: </strong>${query.tree.count.PCDATA}</p>
+	<p><strong>Range from:</strong> ${query.tree.first.PCDATA} <strong>to:</strong> ${query.tree.last.PCDATA}</p>
+
+</div>
+</html>
+
+
+```
 
 Before anyone can submit data, you need to enable the application. Login to WeBIAS as an administrator, navigate to Administration panel - Applications. 
 
