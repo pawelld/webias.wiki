@@ -195,9 +195,8 @@ Copy the following content into the file and save it.
 		Generate random numbers from a specific range!
     </description>
     <setup>
-		<help_url>/random/page/random/help</help_url>
-        <param_template>/var/webias/my_server/random/rand.py --count="${count.PCDATA}" --first=${first.PCDATA} --last=$(last.PCDATA}</param_template>
-		<param_table_template>/var/webias/my_server/random/param_table.genshi</param_table_template>
+        <param_template>/var/webias/my_server/rand/rand.py --count="${count.PCDATA}" --first=${first.PCDATA} --last=$(last.PCDATA}</param_template>
+		<param_table_template>/var/webias/my_server/rand/param_table.genshi</param_table_template>
     </setup>
     
     <parameters>
@@ -231,9 +230,35 @@ Copy the following content into the file and save it.
 
 Now create a subdirectory for the application:
 ```
-$ mkdir random/
+$ mkdir rand/
 ```
-this is where you'll keep all your files.
+This is where you'll keep all your files. Create `rand.py` and paste the following content:
+
+```
+#!/usr/bin/python
+ 
+from optparse import OptionParser
+from random import randint
+import tempfile,os,re,sys
+ 
+parser=OptionParser()
+ 
+parser.add_option('--count', type=int, dest='count')
+parser.add_option('--first', type=int, dest='first')
+parser.add_option('--last', type=int, dest='last')
+(options,args) = parser.parse_args()
+ 
+i = 0
+numbers=[]
+while i < options.count:
+    numbers.append(str(randint(options.first,options.last)))
+    i+=1
+ 
+response='Your %s random numbers are: %s.'%(options.count, ', '.join(numbers))
+ 
+print "<TestResult><response>%s</response></TestResult>"%response
+```
+
 
 TODO
 
