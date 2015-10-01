@@ -187,7 +187,8 @@ $ vim apps/rand.xml
 ```
 Copy the following content into the file and save it.
 
-``` <bias>
+``` 
+<bias>
 
 <application id="Random" name="Random" info="Random Numbers Generator">
     <description>
