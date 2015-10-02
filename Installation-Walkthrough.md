@@ -1,4 +1,8 @@
-**Download WeBIAS from the Python Package Index**
+In this tutorial we show how to install WeBIAS and deploy a simple application. For explanation of WeBIAS and its architecture see pages: [[Home]], [[Architecture]]. Complete description of XML syntax used in application definitions and full documentation of application deployment can be found [[here|Deployment]].
+
+#### Download WeBIAS from the Python Package Index
+
+WeBIAS can be easily installed from the PyPI repository. `easy_install` will attempt to download all required dependencies. Some dependencies, however, may require compilation and thus depend on packages that cannot be installed automatically (eg. on Ubuntu `mysql...` requires `python-dev` to be installed).
 
 ```
 $ sudo easy_install webias
@@ -16,7 +20,11 @@ Processing dependencies for webias
 Finished processing dependencies for webias
 ```
 
-**Connect to MySQL server**
+#### Setup a MySQL database
+
+WeBIAS requires an SQL database. In this tutorial we assume that a MySQL server is configured and running on the same host. 
+
+We start with launching a MySQL commandline client.
 
 ```
 $ sudo mysql -p
@@ -35,30 +43,30 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> 
 ```
-Type the following commands into the mysql command line to create WeBIAS database and user:
-```
-mysql> CREATE DATABASE WeBIAS; 
-Query OK, 1 row affected (0.00 sec) 
 
+Then we create a database (called `WeBIAS_tutorial`):
+
+```
+mysql> CREATE DATABASE WeBIAS_tutorial; 
+Query OK, 1 row affected (0.00 sec) 
+```
+
+And a user with full privileges and a password (`WeBIAS_tutorial` and `s3cr3t` respectively:
+
+```
 mysql> CREATE USER WeBIAS@localhost; 
 Query OK, 0 rows affected (0.00 sec) 
 
 mysql> GRANT ALL PRIVILEGES ON WeBIAS.* TO WeBIAS@localhost; 
 Query OK, 0 rows affected (0.00 sec) 
 
-mysql> SET PASSWORD FOR WeBIAS@localhost = PASSWORD('XXX'); 
+mysql> SET PASSWORD FOR WeBIAS@localhost = PASSWORD('s3cr3t'); 
 Query OK, 0 rows affected (0.00 sec)
-
-mysql>
 ```
 
-Exit mysql commandline
+This concludes steps, that have to be done manually on the MySQL server. The database will be populated with tables, when WeBIAS is launched for the first time.
 
-```
-mysql> exit;
-Bye
-```
-**Configure WeBIAS server**
+#### Configure WeBIAS server
 
 Create WeBIAS server directory using `webias-createdir` command.
 
