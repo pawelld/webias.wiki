@@ -1,11 +1,13 @@
 In this tutorial we show how to install WeBIAS and deploy a simple application. For explanation of WeBIAS and its architecture see pages: [[Home]], [[Architecture]]. Complete description of XML syntax used in application definitions and full documentation of application deployment can be found [[here|Deployment]].
 
+In this tutorial we will assume that the user has all privileges necessary. Depending on the security policies some of the following steps may require superuser privileges.
+
 #### Download WeBIAS from the Python Package Index
 
 WeBIAS can be easily installed from the PyPI repository. `easy_install` will attempt to download all required dependencies. Some dependencies, however, may require compilation and thus depend on packages that cannot be installed automatically (eg. on Ubuntu `mysql...` requires `python-dev` to be installed).
 
 ```
-$ sudo easy_install webias
+$ easy_install webias
 Searching for webias
 Best match: WeBIAS 1.0.1
 Processing WeBIAS-1.0.1-py2.7.egg
@@ -27,7 +29,7 @@ WeBIAS requires an SQL database. In this tutorial we assume that a MySQL server 
 We start with launching a MySQL commandline client.
 
 ```
-$ sudo mysql -p
+$ mysql -p
 Enter password:
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 40
@@ -54,41 +56,43 @@ Query OK, 1 row affected (0.00 sec)
 And a user with full privileges and a password (`WeBIAS_tutorial` and `s3cr3t` respectively:
 
 ```
-mysql> CREATE USER WeBIAS@localhost; 
+mysql> CREATE USER WeBIAS_tutorial@localhost; 
 Query OK, 0 rows affected (0.00 sec) 
 
-mysql> GRANT ALL PRIVILEGES ON WeBIAS.* TO WeBIAS@localhost; 
+mysql> GRANT ALL PRIVILEGES ON WeBIAS_tutorial.* TO WeBIAS_tutorial@localhost; 
 Query OK, 0 rows affected (0.00 sec) 
 
-mysql> SET PASSWORD FOR WeBIAS@localhost = PASSWORD('s3cr3t'); 
+mysql> SET PASSWORD FOR WeBIAS_tutorial@localhost = PASSWORD('s3cr3t'); 
 Query OK, 0 rows affected (0.00 sec)
 ```
 
 This concludes steps, that have to be done manually on the MySQL server. The database will be populated with tables, when WeBIAS is launched for the first time.
 
-#### Configure WeBIAS server
+#### Configure a WeBIAS server
 
-Create WeBIAS server directory using `webias-createdir` command.
+All files pertaining to an instance of a WeBIAS server are stored in a directory tree. We will call a root of this tree *a server directory*. This allows to easily maintain several instances of WeBIAS on a single host. A server directory can be created automatically by running a `webias-createdir` command. In this example we will assume that all server directories are stored in `/var/webias`. This is not mandatory.
 
 ```
-$ sudo webias-createdir /var/webias/my_server
+$ webias-createdir /var/webias/my_server
 ```
 
-Change to the created WeBIAS directory and use your preferred editor (e.g. VIM) to edit `config.ini` configuration file located in the `conf` subdirectory.
+The newly created directory contains a template config file, which has to be customized.
 
 ```
 $ cd /var/webias/my_server/
-$ sudo vim conf/config.ini
+$ vim conf/config.ini
 ```
+
+
 Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
 
 In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
 
 ```
-db_login = WeBIAS
-db_password = XXX
+db_login = WeBIAS_tutorial
+db_password = s3cr3t
 db_host = localhost
-db_name = WeBIAS
+db_name = WeBIAS_tutorial
 ```
 In order to send e-mails to users you need to provide e-mail account settings in the [Mail] section. Set the name and e-mail address of the site administrator to display in the webpage footer.
 
