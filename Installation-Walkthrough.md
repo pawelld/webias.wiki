@@ -68,7 +68,7 @@ Query OK, 0 rows affected (0.00 sec)
 
 This concludes steps, that have to be done manually on the MySQL server. The database will be populated with tables, when WeBIAS is launched for the first time.
 
-#### Configure a WeBIAS server
+#### Database configuration
 
 All files pertaining to an instance of a WeBIAS server are stored in a directory tree. We will call a root of this tree *a server directory*. This allows to easily maintain several instances of WeBIAS on a single host. A server directory can be created automatically by running a `webias-createdir` command. In this example we will assume that all server directories are stored in `/var/webias`. This is not mandatory.
 
@@ -95,6 +95,32 @@ db_host = localhost
 db_name = WeBIAS_tutorial
 ```
 
+We can now try and launch WeBIAS server.
+
+```
+$ webiasd --foreground .
+[03/Oct/2015:23:58:18] ENGINE Options admin_name, admin_email in config section Mail are not set. Site administrator is not set. No contact information will be displayed in page footer.
+[03/Oct/2015:23:58:18] ENGINE Options smtp_login, smtp_password, smtp_host, smtp_mail_from in config section Mail are not set. Sending e-mails will SILENTLY fail.
+[03/Oct/2015:23:58:18] ENGINE Listening for SIGHUP.
+[03/Oct/2015:23:58:18] ENGINE Listening for SIGTERM.
+[03/Oct/2015:23:58:18] ENGINE Listening for SIGUSR1.
+[03/Oct/2015:23:58:18] ENGINE Filename of access log for WeBIAS server not set. Logging will be performed only to standard output.
+[03/Oct/2015:23:58:18] ENGINE Filename of error log for WeBIAS server not set. Logging will be performed only to standard output.
+[03/Oct/2015:23:58:18] ENGINE Option server_ssl_port not set and WeBIAS is not acting as a proxy. SSL will be disabled, and all connections will be unencrypted. DO NOT USE THIS CONFIGURATION IN THE PRODUCTION ENVIRONMENT.
+[03/Oct/2015:23:58:18] ENGINE Bus STARTING
+[03/Oct/2015:23:58:18] ENGINE Starting up DB logging
+[03/Oct/2015:23:58:18] ENGINE Started monitor thread 'Autoreloader'.
+[03/Oct/2015:23:58:18] ENGINE PID 501 written to '/tmp/WeBIAS-0.0.0.0:80.pid'.
+[03/Oct/2015:23:58:18] ENGINE Started monitor thread 'ReportSender'.
+[03/Oct/2015:23:58:18] ENGINE Started monitor thread 'CleanupUsers'.
+[03/Oct/2015:23:58:18] ENGINE Started monitor thread '_TimeoutMonitor'.
+[03/Oct/2015:23:58:18] ENGINE Serving on http://0.0.0.0
+[03/Oct/2015:23:58:18] ENGINE Bus STARTED
+```
+
+There are several warnings regarding missing parameters, but the server is operational. It can be accessed at the address `http://localhost/`.
+
+[@GF screenshot]
 
 
 
