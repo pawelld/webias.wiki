@@ -84,9 +84,9 @@ $ vim conf/config.ini
 ```
 
 
-Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory.
+Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory. However, if some are not supplied WeBIAS will try to behave sanely, and only functionality dependent on missing options will not work.
 
-In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
+We will start with configuring a database connection. In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
 
 ```
 db_login = WeBIAS_tutorial
@@ -94,6 +94,10 @@ db_password = s3cr3t
 db_host = localhost
 db_name = WeBIAS_tutorial
 ```
+
+
+
+
 In order to send e-mails to users you need to provide e-mail account settings in the [Mail] section. Set the name and e-mail address of the site administrator to display in the webpage footer.
 
 ```
