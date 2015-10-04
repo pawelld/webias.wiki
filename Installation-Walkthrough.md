@@ -122,9 +122,11 @@ There are several warnings regarding missing parameters, but the server is opera
 
 [@GF screenshot]
 
+#### Server configuration 
 
+The server can be run, but without configuration several components will fail to function.
 
-In order to send e-mails to users you need to provide e-mail account settings in the [Mail] section. Set the name and e-mail address of the site administrator to display in the webpage footer.
+In order to send e-mails to users an SMTP credentials have to be provided in the [Mail] section. Enter  
 
 ```
 smtp_login = webias
@@ -132,6 +134,8 @@ smtp_password = XXX
 smtp_host = smtp.mydomain.com
 smtp_mail_from = webias@mydomain.com
 ```
+
+Set the name and e-mail address of the site administrator to display in the webpage footer.
 
 ```
 admin_name = Joe Admin
