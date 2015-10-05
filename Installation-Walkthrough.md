@@ -187,7 +187,7 @@ Now you can log in as an administrator in the browser.
 In this tutorial we will use the a batch scheduler, which simply executes jobs on the host it is running on, and manages job queue itself. To enable default scheduler uncomment `type`, `sched_id` and `work_dir` fields in the `[Scheduler]` section.
 
 ```
-type = slurm
+type = batch
 sched_id = Default
 cmd_file = BIAS.cmd
 err_file = BIAS.status
@@ -199,33 +199,24 @@ pid_file = /tmp/WeBIASsched-%(sched_id)s.pid
 
 You also have to create a working directory (`work_dir`) and give proper permissions for an effective UID scheduler will be running under. Variable `runner` points to a Python script which is used to execute an actual job. This script is automatically installed in the server directory, and if, as in out case, a batch scheduler is used, it doesn't have to be adjusted. However, this script has to be accessible on hosts which actually perform computations (e.g. cluster nodes when a job scheduling system is used), and if the server directory is not available there, it has to be manually put in a proper place, and `runner` variable has to reflect its location.
 
-**Start server**
-
-Start WeBIAS server by typing the following command:
+Scheduler daemon is started with the similar invocation as a server. `--foreground` flag prevents daemonization.
 
 ```
-$ sudo webiasd .
-[30/Sep/2015:16:24:19] ENGINE Listening for SIGHUP.
-[30/Sep/2015:16:24:19] ENGINE Listening for SIGTERM.
-[30/Sep/2015:16:24:19] ENGINE Listening for SIGUSR1.
-[30/Sep/2015:16:24:19] ENGINE Invalid or missing server_map.xml.
-[30/Sep/2015:16:24:19] ENGINE Option server_ssl_port not set and WeBIAS is not acting as a proxy. SSL will be disabled, and all connections will be unencrypted. DO NOT USE THIS CONFIGURATION IN THE PRODUCTION ENVIRONMENT.
-[30/Sep/2015:16:24:19] ENGINE Bus STARTING
-[30/Sep/2015:16:24:19] ENGINE Starting up DB logging
-[30/Sep/2015:16:24:19] ENGINE Forking once.
-$ [30/Sep/2015:16:24:19] ENGINE Forking twice.
+$ webiasschedd --foreground .
+[05/Oct/2015:13:44:22] ENGINE Listening for SIGHUP.
+[05/Oct/2015:13:44:22] ENGINE Listening for SIGTERM.
+[05/Oct/2015:13:44:22] ENGINE Listening for SIGUSR1.
+[05/Oct/2015:13:44:22] ENGINE Bus STARTING
+[05/Oct/2015:13:44:22] ENGINE Starting up DB logging
+[05/Oct/2015:13:44:22] ENGINE Started monitor thread 'Autoreloader'.
+[05/Oct/2015:13:44:22] ENGINE PID 27610 written to '/tmp/WeBIASsched-Default.pid'.
+[05/Oct/2015:13:44:22] ENGINE Started monitor thread 'SchedulerPlugin'.
+[05/Oct/2015:13:44:22] ENGINE Started monitor thread '_TimeoutMonitor'.
+[05/Oct/2015:13:44:22] ENGINE Bus STARTED
 ```
-To run your tasks you need to start the scheduler process. Type the following command in the console window:
-```
-$ sudo webiasschedd .
-[30/Sep/2015:20:59:08] ENGINE Listening for SIGHUP.
-[30/Sep/2015:20:59:08] ENGINE Listening for SIGTERM.
-[30/Sep/2015:20:59:08] ENGINE Listening for SIGUSR1.
-[30/Sep/2015:20:59:08] ENGINE Bus STARTING
-[30/Sep/2015:20:59:08] ENGINE Starting up DB logging
-[30/Sep/2015:20:59:08] ENGINE Forking once.
-[30/Sep/2015:20:59:08] ENGINE Forking twice.
-```
+
+#### Web GUI
+
 If everything went right you should be able to see WeBIAS main site by entering http://localhost/my_webias into the address bar of your web browser.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config7.png)
@@ -242,15 +233,11 @@ Navigate to Administration Panel - Schedulers. You should be able to see that th
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
 
-**Creating your own application - a random numbers generator**
+#### Creating your own application - a random numbers generator
 
-Create random.xml file in the apps/ subdirectory.
-```
-$ sudo vim apps/random.xml
-```
-Copy the following content into the file and save it.
+We will now create and deploy a simple application which generates a sequence of random numbers. We start with an application description. Create a file called `random.xml` in the `apps/` subdirectory with the following content:
 
-``` 
+```XML
 <bias>
 
 <application id="Random" name="Random" info="Random Numbers Generator">
@@ -258,9 +245,7 @@ Copy the following content into the file and save it.
 		Generate random numbers from a specific range!
     </description>
     <setup>
-        <param_template>/var/webias/my_server/random/rand.py --count=${count.PCDATA} --first=${first.PCDATA} --last=${last.PCDATA}</param_template>
-		<param_table_template>/var/webias/my_server/templates/random/param_table.genshi</param_table_template>
-<result_table_template>/var/webias/my_server/random/result_table.genshi</result_table_template>
+        <param_template>/var/webias/my_server/random/rand.py --count=${count.PCDATA} --min=${min.PCDATA} --max=${max.PCDATA}</param_template>
     </setup>
     
     <parameters>
@@ -274,16 +259,16 @@ Copy the following content into the file and save it.
 		/>
 
 		<text
-			id="first"
-			name="Beginning of range"
-			info="first"
+			id="min"
+			name="Beginning of a range"
+			info="min"
 			optional="no"
 		/>
 
 		<text
-			id="last"
+			id="max"
 			name="End of range"
-			info="last"
+			info="max"
 			optional="no"
 		/>
     </parameters>
