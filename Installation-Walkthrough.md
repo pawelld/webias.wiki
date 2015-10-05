@@ -46,14 +46,14 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 mysql> 
 ```
 
-Then we create a database (called `WeBIAS_tutorial`):
+Then we create a database (called `WeBIAS_tutorial`).
 
 ```
 mysql> CREATE DATABASE WeBIAS_tutorial; 
 Query OK, 1 row affected (0.00 sec) 
 ```
 
-And a user with full privileges and a password (`WeBIAS_tutorial` and `s3cr3t` respectively:
+And a user with full privileges and a password (`WeBIAS_tutorial` and `s3cr3t` respectively).
 
 ```
 mysql> CREATE USER WeBIAS_tutorial@localhost; 
@@ -83,10 +83,9 @@ $ cd /var/webias/my_server/
 $ vim conf/config.ini
 ```
 
+Uncommenting and setting a proper value to all the variables commented with a single `#` is mandatory. However, if some are not supplied WeBIAS will try to behave sanely, and only functionality dependent on missing options will not work.
 
-Uncommenting and setting a proper value to all the variables commented with a single '#' is mandatory. However, if some are not supplied WeBIAS will try to behave sanely, and only functionality dependent on missing options will not work.
-
-We will start with configuring a database connection. In the [Database] section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
+We will start with configuring a database connection. In the `[Database]` section uncomment all the variables and set `db_login` and `db_password` to match the values you chose when creating your MySQL database.
 
 ```
 db_login = WeBIAS_tutorial
@@ -142,7 +141,9 @@ admin_name = Joe Admin
 admin_email = joe@mydomain.com
 ```
 
-In the [Server] section choose a name for you WeBIAS site, set the url address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address, you could use the following configuration:
+These settings apply to both WeBIAS servers and schedulers. If these services run on different machines and use the same config file, SMTP server should be reachable from all of them.
+
+In the `[Server]` section choose a name for your WeBIAS site, set the URL address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address, you could use the following configuration:
 
 ```
 name = WeBIAS site
@@ -155,6 +156,8 @@ server_host = 0.0.0.0
 server_port = 80
 ```
 
+**Attention:** The presented configuration does not use SSL. It is inappropriate in most cases because it does not guarantee security and confidentiality of user queries.
+
 Unconmment `access_log` and `error_log` fields. Their default values are safe to use in most cases.
 
 ```
@@ -162,7 +165,26 @@ access_log = /var/log/WeBIAS/access.log
 error_log = /var/log/WeBIAS/error.log
 ```
 
-To enable default scheduler uncomment `type`, `sched_id`, `work_dir` and `runner` fields in the [Scheduler] section.
+WeBIAS servers and schedulers monitor their `config.ini` files and restart automatically whenever a config file is changed. Assuming that you have not introduces syntax errors or settings which prevent WeBIAS from starting your server should be still running, and it is enough to reload the page in the browser to see effects of changes.
+
+[@GF screenshot]
+
+#### Set administrator password
+
+After the fresh install administrator account is disabled. It can be enabled by setting administrator's e-mail and password using a command line invocation. Still in the WeBIAS server directory set the administrator's e-mail address and password for the default `admin` account.
+
+```
+$ sudo webiasd --changepw .
+Enter administrator e-mail: webiasadmin@mydomain.com
+Enter password: 
+Re-enter password: 
+```
+
+Now you can log in as an administrator in the browser.
+
+#### Configuring scheduler
+
+In this tutorial we will use the a batch scheduler, which simply executes jobs on the host it is running on, and manages job queue itself. To enable default scheduler uncomment `type`, `sched_id` and `work_dir` fields in the `[Scheduler]` section.
 
 ```
 type = slurm
@@ -175,13 +197,8 @@ runner = /var/webias/my_server/runner.py
 pid_file = /tmp/WeBIASsched-%(sched_id)s.pid
 ```
 
-Save the file and quit the editor. Still in the webias server directory set the administrator's e-mail address and password for the default `admin` account.
-```
-$ sudo webiasd --changepw .
-Enter administrator e-mail: webiasadmin@mydomain.com
-Enter password: 
-Re-enter password: 
-```
+You also have to create a working directory (`work_dir`) and give proper permissions for an effective UID scheduler will be running under. Variable `runner` points to a Python script which is used to execute an actual job. This script is automatically installed in the server directory, and if, as in out case, a batch scheduler is used, it doesn't have to be adjusted. However, this script has to be accessible on hosts which actually perform computations (e.g. cluster nodes when a job scheduling system is used), and if the server directory is not available there, it has to be manually put in a proper place, and `runner` variable has to reflect its location.
+
 **Start server**
 
 Start WeBIAS server by typing the following command:
