@@ -219,19 +219,19 @@ $ webiasschedd --foreground .
 
 If everything went right you should be able to see WeBIAS main site by entering http://localhost/my_webias into the address bar of your web browser.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config7.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config7.png)
 
 Click "Log in" and type in the default login name (admin) and the password you set.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config8.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config8.png)
 
 This is the administrator's main page.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config9.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config9.png)
 
 Navigate to Administration Panel - Schedulers. You should be able to see that the default scheduler is running.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config10.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config10.png)
 
 #### Creating your own application - a random numbers generator
 
@@ -285,21 +285,21 @@ $ touch conf/config.ini
 
 Application definition should be loaded now, but by default all new applications are disabled. Log in as an administrator, navigate to Administration panel - Applications. 
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config11.png)
 
 Click `Enable` in the `Action` column.
 
 Now your application is listed on the main WeBIAS page.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config12.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config12.png)
 
 On clicking the link you'll be taken to the application submit page. This is what it looks like for an unregistered (anonymous) user. Note that you will not be asked to enter your e-mail address if you're logged in.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config13.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config13.png)
 
 Fill in the textfields and click `Submit`. Your request is scheduled to run.
 
-![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config14.png)
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config14.png)
 
 This request will of course fail because out application (namely `/var/webias/my_server/random/rand.py`) does not exist yet. The following Python script will do the job: 
 
