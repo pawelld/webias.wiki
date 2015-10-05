@@ -40,4 +40,6 @@ Any number of schedulers may be run concurrently on the same or different server
 
 [Deployment of applications](Deployment)
 
+[Tutorial covering installation and creating a simple application](Tutorial)
+
 [Demo site](http://bioinfo.imdik.pan.pl/WeBIASDemo)
