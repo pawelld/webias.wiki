@@ -277,67 +277,13 @@ We will now create and deploy a simple application which generates a sequence of
 </bias>
 ```
 
-Now create a subdirectory for the application:
-```
-$ sudo mkdir random/
-```
-This is where you'll keep your program. Create `random/rand.py` and paste in the following content:
+Application definitions in `apps/` directory are automatically discovered when the server is relaunched. It can be done explicitly by shutting down and restarting or we can take advantage of the fact, that `config.ini` (and other files like discovered application definitions) are being monitored.
 
 ```
-#!/usr/bin/python
- 
-from optparse import OptionParser
-from random import randint
-import tempfile,os,re,sys
- 
-parser=OptionParser()
- 
-parser.add_option('--count', type=int, dest='count')
-parser.add_option('--first', type=int, dest='first')
-parser.add_option('--last', type=int, dest='last')
-(options,args) = parser.parse_args()
- 
-i = 0
-numbers=[]
-while i < options.count:
-    numbers.append(str(randint(options.first,options.last)))
-    i+=1
- 
-response='Your %s random numbers are: %s.'%(options.count, ', '.join(numbers))
- 
-print "<TestResult><response>%s</response></TestResult>"%response
-```
-Create `templates/random/` subdirectory for displaying requests' parameters and results templates.
-
-```
-$ sudo mkdir templates/random/
+$ touch conf/config.ini
 ```
 
-Create `templates/random/param_table.genshi` file with the following content:
-```
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
-<div id="center">
-
-	<p><strong>Numbers to generate: </strong>${query.tree.count.PCDATA}</p>
-	<p><strong>Range from:</strong> ${query.tree.first.PCDATA} <strong>to:</strong> ${query.tree.last.PCDATA}</p>
-
-</div>
-</html>
-```
-
-Create `templates/random/result_table.genshi` file with the following content:
-```
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
-<div id="center">
-
-	<p>${result.tree.response}</p>
-
-</div>
-</html>
-```
-
-
-Before anyone can submit data, you need to enable the application. Login to WeBIAS as an administrator, navigate to Administration panel - Applications. 
+Application definition should be loaded now, but by default all new applications are disabled. Log in as an administrator, navigate to Administration panel - Applications. 
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config11.png)
 
@@ -347,7 +293,7 @@ Now your application is listed on the main WeBIAS page.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config12.png)
 
-On clicking the link you'll be taken to the application submit page. This is how it looks like for an unregistered (anonymous) user. Note that you will not be asked to enter your e-mail address if you're logged in.
+On clicking the link you'll be taken to the application submit page. This is what it looks like for an unregistered (anonymous) user. Note that you will not be asked to enter your e-mail address if you're logged in.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config13.png)
 
@@ -355,4 +301,87 @@ Fill in the textfields and click `Submit`. Your request is scheduled to run.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/webias/images/config14.png)
 
-TODO Result screenshot
+This request will of course fail because out application (namely `/var/webias/my_server/random/rand.py`) does not exist yet. The following Python script will do the job: 
+
+```Python
+#!/usr/bin/python
+ 
+from optparse import OptionParser
+from random import randint
+ 
+parser=OptionParser()
+ 
+parser.add_option('--count', type=int, dest='count')
+parser.add_option('--min', type=int, dest='min')
+parser.add_option('--max', type=int, dest='max')
+(options,args) = parser.parse_args()
+ 
+i = 0
+numbers=[randint(options.min, options.max) for i in range(options.count)]
+
+print "<RandomResult><numbers>"
+
+for n in numbers:
+    print "    <number>%d</number>"%n
+
+print "</numbers></RandomResult>"
+```
+
+The script gives results in XML format on its standard output. When run from the command line it looks like this:
+
+```
+$ ./rand.py --count=3 --min=0 --max=5
+<RandomResult><numbers>
+    <number>4</number>
+    <number>1</number>
+    <number>2</number>
+</numbers></RandomResult>
+```
+
+The application should work now. Try to create a new request or rerun a previous failed one.
+
+[@GF screenshots]
+
+The presentation of parameters and results is generic, and although the application is usable it doesn't look at it best. We will improve this by using custom templates. 
+
+Create `templates/random/param_table.genshi` file with the following content:
+```XML
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
+<div id="center">
+
+	<p><strong>Numbers to generate: </strong>${query.tree.count.PCDATA}</p>
+	<p><strong>Range from:</strong> ${query.tree.min.PCDATA} <strong>to:</strong> ${query.tree.max.PCDATA}</p>
+
+</div>
+</html>
+```
+
+To enable this template an entry has to be added in the `<setup> tag in `random.xml`:
+
+```XML
+<param_table_template>templates/random/param_table.genshi</param_table_template>
+```
+
+This template is usable immediately, and affects the presentation of already submitted queries.
+
+[@GF screenshot]
+
+We can customize presentation of results in a similar way. Create `templates/random/result_table.genshi` file with the following content:
+```XML
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
+<div id="center">
+    <p>The following numbers were drawn:</p>
+    <p><py:for each="n in results.tree.numbers.number">${n.PCDATA} </py:for></p>
+</div>
+</html>
+```
+
+As before, we have to add a reference to a custom template in application configuration (inside the `<setup>` tag):
+
+```XML
+<result_table_template>templates/random/result_table.genshi</result_table_template>
+```
+
+Change in XML definition of an active application restarts the server, and makes the change effective immediately.
+
+[@GF screenshot]
