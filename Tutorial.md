@@ -384,4 +384,4 @@ As before, we have to add a reference to a custom template in application config
 
 Change in XML definition of an active application restarts the server, and makes the change effective immediately.
 
-[@GF screenshot]
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config5.png)
