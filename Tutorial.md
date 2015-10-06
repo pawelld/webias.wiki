@@ -240,7 +240,7 @@ We will now create and deploy a simple application which generates a sequence of
 ```XML
 <bias>
 
-<application id="Random" name="Random" info="Random Numbers Generator">
+<application id="Random" name="random" info="Random Numbers Generator">
     <description>
 		Generate random numbers from a specific range!
     </description>
@@ -359,7 +359,7 @@ Create `templates/random/param_table.genshi` file with the following content:
 To enable this template an entry has to be added in the `<setup> tag in `random.xml`:
 
 ```XML
-<param_table_template>templates/random/param_table.genshi</param_table_template>
+<param_table_template>/var/webias/my_server/templates/random/param_table.genshi</param_table_template>
 ```
 
 This template is usable immediately, and affects the presentation of already submitted queries.
@@ -371,7 +371,7 @@ We can customize presentation of results in a similar way. Create `templates/ran
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:py="http://genshi.edgewall.org/" py:strip="">
 <div id="center">
     <p>The following numbers were drawn:</p>
-    <p><py:for each="n in results.tree.numbers.number">${n.PCDATA} </py:for></p>
+    <p><py:for each="n in result.tree.numbers.number">${n.PCDATA} </py:for></p>
 </div>
 </html>
 ```
@@ -379,7 +379,7 @@ We can customize presentation of results in a similar way. Create `templates/ran
 As before, we have to add a reference to a custom template in application configuration (inside the `<setup>` tag):
 
 ```XML
-<result_table_template>templates/random/result_table.genshi</result_table_template>
+<result_table_template>/var/webias/my_server/templates/random/result_table.genshi</result_table_template>
 ```
 
 Change in XML definition of an active application restarts the server, and makes the change effective immediately.
