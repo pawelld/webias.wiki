@@ -119,7 +119,7 @@ $ webiasd --foreground .
 
 There are several warnings regarding missing parameters, but the server is operational. It can be accessed at the address `http://localhost/`.
 
-[@GF screenshot]
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config1.png)
 
 #### Server configuration 
 
@@ -167,7 +167,7 @@ error_log = /var/log/WeBIAS/error.log
 
 WeBIAS servers and schedulers monitor their `config.ini` files and restart automatically whenever a config file is changed. Assuming that you have not introduces syntax errors or settings which prevent WeBIAS from starting your server should be still running, and it is enough to reload the page in the browser to see effects of changes.
 
-[@GF screenshot]
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config2.png)
 
 #### Set administrator password
 
@@ -340,7 +340,7 @@ $ ./rand.py --count=3 --min=0 --max=5
 
 The application should work now. Try to create a new request or rerun a previous failed one.
 
-[@GF screenshots]
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config3.png)
 
 The presentation of parameters and results is generic, and although the application is usable it doesn't look at it best. We will improve this by using custom templates. 
 
@@ -364,7 +364,7 @@ To enable this template an entry has to be added in the `<setup> tag in `random.
 
 This template is usable immediately, and affects the presentation of already submitted queries.
 
-[@GF screenshot]
+![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config4.png)
 
 We can customize presentation of results in a similar way. Create `templates/random/result_table.genshi` file with the following content:
 ```XML
