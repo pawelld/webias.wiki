@@ -240,11 +240,7 @@ ENVIRONMENT.
 
 #### Web GUI
 
-If everything went right you should be able to see WeBIAS main site by entering http://localhost/my_webias into the address bar of your web browser.
-
-![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config7.png)
-
-Click "Log in" and type in the default login name (admin) and the password you set.
+On the WeBIAS main site click "Log in" and type in the default login name (admin) and the password you set.
 
 ![WeBIAS](https://github.com/pawelld/webias/blob/master/doc_images/config8.png)
 
