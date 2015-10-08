@@ -203,16 +203,39 @@ Scheduler daemon is started with the similar invocation as a server. `--foregrou
 
 ```
 $ webiasschedd --foreground .
-[05/Oct/2015:13:44:22] ENGINE Listening for SIGHUP.
-[05/Oct/2015:13:44:22] ENGINE Listening for SIGTERM.
-[05/Oct/2015:13:44:22] ENGINE Listening for SIGUSR1.
-[05/Oct/2015:13:44:22] ENGINE Bus STARTING
-[05/Oct/2015:13:44:22] ENGINE Starting up DB logging
-[05/Oct/2015:13:44:22] ENGINE Started monitor thread 'Autoreloader'.
-[05/Oct/2015:13:44:22] ENGINE PID 27610 written to '/tmp/WeBIASsched-Default.pid'.
-[05/Oct/2015:13:44:22] ENGINE Started monitor thread 'SchedulerPlugin'.
-[05/Oct/2015:13:44:22] ENGINE Started monitor thread '_TimeoutMonitor'.
-[05/Oct/2015:13:44:22] ENGINE Bus STARTED
+[06/Oct/2015:00:44:24] ENGINE Server root directory not given. Assuming 
+'/'.
+[06/Oct/2015:00:44:24] ENGINE Options admin_name, admin_email in config 
+section Mail are not set. Site administrator is not set. No contact 
+information will be displayed in page footer.
+[06/Oct/2015:00:44:24] ENGINE Option server_url in config section Server 
+is not set. Using http://lab8/ instead.
+[06/Oct/2015:00:44:24] ENGINE Options smtp_login, smtp_password, 
+smtp_host, smtp_mail_from in config section Mail are not set. Sending 
+e-mails will SILENTLY fail.
+[06/Oct/2015:00:44:24] ENGINE Listening for SIGHUP.
+[06/Oct/2015:00:44:24] ENGINE Listening for SIGTERM.
+[06/Oct/2015:00:44:24] ENGINE Listening for SIGUSR1.
+[06/Oct/2015:00:44:24] ENGINE Filename of access log for WeBIAS server 
+not set. Logging will be performed only to standard output.
+[06/Oct/2015:00:44:24] ENGINE Filename of error log for WeBIAS server 
+not set. Logging will be performed only to standard output.
+[06/Oct/2015:00:44:25] ENGINE Invalid or missing server_map.xml.
+[06/Oct/2015:00:44:25] ENGINE Option server_ssl_port not set and WeBIAS 
+is not acting as a proxy. SSL will be disabled, and all connections will 
+be unencrypted. DO NOT USE THIS CONFIGURATION IN THE PRODUCTION 
+ENVIRONMENT.
+[06/Oct/2015:00:44:25] ENGINE Bus STARTING
+[06/Oct/2015:00:44:25] ENGINE Starting up DB logging
+[06/Oct/2015:00:44:25] ENGINE Started monitor thread '_TimeoutMonitor'.
+[06/Oct/2015:00:44:25] ENGINE Started monitor thread 'ReportSender'.
+[06/Oct/2015:00:44:25] ENGINE Started monitor thread 'CleanupUsers'.
+[06/Oct/2015:00:44:25] ENGINE Started monitor thread 'Autoreloader'.
+[06/Oct/2015:00:44:25] ENGINE PID 28736 written to 
+'/tmp/WeBIAS-0.0.0.0:80.pid'.
+[06/Oct/2015:00:44:26] ENGINE Serving on http://0.0.0.0
+[06/Oct/2015:00:44:26] ENGINE Bus STARTED
+[06/Oct/2015:00:44:35] ENGINE Started monitor thread 'Session cleanup'.
 ```
 
 #### Web GUI
