@@ -350,6 +350,11 @@ for n in numbers:
 print "</numbers></RandomResult>"
 ```
 
+Make sure to apply execute permissions on rand.py:
+```
+$ chmod +x rand.py
+```
+
 The script gives results in XML format on its standard output. When run from the command line it looks like this:
 
 ```
