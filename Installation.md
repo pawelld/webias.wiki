@@ -85,8 +85,8 @@ You have to set the name of your server as well as its server.
 | *Variable name* | *Explanation* |
 |---|---|
 | `name` | Name which will be included in page titles and other places |
-| `root` | Path where the root page will be served |
-| `server_url` | URL of the server including `root` |
+| `root` | Path where the root page will be served. Should begin with `/`. |
+| `server_url` | URL of the server including `root`. Should start with `http://`. |
 | `css_url` | URL of the main CSS file (there are some other CSS files, but the main one should contain all themable settings). |
 
 Please note that `root` and `server_url` enable almost any conceivable proxy configuration. `server_url ` is the address of the main page as seen from outside, while `root ` contains the portion of the path, which should be processed be WeBIAS.
