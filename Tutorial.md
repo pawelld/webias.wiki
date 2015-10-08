@@ -143,12 +143,12 @@ admin_email = joe@mydomain.com
 
 These settings apply to both WeBIAS servers and schedulers. If these services run on different machines and use the same config file, SMTP server should be reachable from all of them.
 
-In the `[Server]` section choose a name for your WeBIAS site, set the URL address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at localhost/my_webias address, you could use the following configuration:
+In the `[Server]` section choose a name for your WeBIAS site, set the URL address and directory of your website. Suppose you wanted to deploy "WeBIAS site" on your local computer, no proxy involved, to be accessible at http://localhost/my_webias address, you could use the following configuration:
 
 ```
 name = WeBIAS site
 root = /my_webias
-server_url = localhost/%(root)s
+server_url = http://localhost/%(root)s
 css_url = %(root)s/media/WeBIAS.css
 
 proxy = False
